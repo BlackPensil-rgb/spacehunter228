@@ -1,0 +1,168 @@
+.me-page-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    padding: 70px 16px 50px 16px;
+    gap: 24px;
+    overflow: hidden;
+}
+  
+.invite-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.invite-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  background-color: #2C1B52;
+  color: white;
+  border-radius: 12px;
+  border: 2px solid black;
+  font-size: 14px;
+  transition: opacity 0.2s;
+}
+
+.invite-button:active {
+  opacity: 0.7;
+}
+
+.friends-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow: hidden;
+}
+
+.friends-title {
+  color: white;
+  font-size: 16px;
+  text-align: center;
+}
+
+.friends-list-container {
+  flex: 1;
+  background-color: #2C1B52;
+  border-radius: 16px;
+  border: 2px solid black;
+  padding: 16px;
+  overflow: hidden;
+  margin-bottom: 60px;
+}
+
+.friends-list {
+  height: 100%;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-right: 8px;
+}
+
+.friend-item {
+  background-color: #1F0735;
+  border-radius: 12px;
+  border: 2px solid black;
+  padding: 12px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  position: relative;
+}
+
+/* Обновляем стили для аватаров друзей */
+.friend-avatar-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.friend-avatar {
+  width: 40px;
+  height: 40px;
+  background-color: #2C1B52;
+  border-radius: 50%;
+  border: 2px solid black;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.friend-avatar img {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* Стили для отсутствия аватара */
+.friend-avatar-placeholder {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(255, 255, 255, 0.1);
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+/* Улучшенные стили для имен друзей */
+.friend-name {
+  color: white;
+  font-size: 12px;
+  width: 100%;
+  max-width: 60px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+}
+
+/* Стиль для случая отсутствия друзей */
+.no-friends {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.7);
+  text-align: center;
+  padding: 0 20px;
+}
+
+.no-friends p {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.friend-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.friend-coins {
+  color: white;
+  font-size: 10px;
+}
+
+.friend-nfts {
+  color: #FFD700;
+  font-size: 12px;
+}
+
+.friend-position {
+  color: white;
+  font-size: 12px;
+  min-width: 20px;
+  padding-top: 10px;
+}

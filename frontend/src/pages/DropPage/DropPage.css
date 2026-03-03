@@ -1,0 +1,157 @@
+.drop-page-container {
+    padding: 80px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100vh;
+}
+
+.coins-container {
+    background-color: #2C1B52;
+    padding: 16px;
+    border-radius: 16px;
+    border: 2px solid black;
+    text-align: center;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.3);
+    width: 100%;
+    max-width: 400px;
+}
+
+.balance-title {
+    color: white;
+    font-size: 16px;
+    margin-bottom: 8px;
+    letter-spacing: 2px;
+}
+
+.balance-value-container {
+    background-color: #1F0735;
+    padding: 12px;
+    border-radius: 12px;
+    border: 2px solid black;
+    box-shadow: 0 2px 4px rgba(255, 255, 255, 0.1), inset 0 2px 4px rgba(0, 0, 0, 0.2);
+    min-height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.coins-amount {
+    font-size: 14px;
+    font-weight: bold;
+    color: white;
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 100%;
+}
+
+.ton-coin-image {
+    margin-top: 80px;
+    width: 180px;
+    height: 180px;
+    animation: float 3s ease-in-out infinite;
+}
+
+@media (max-width: 480px) {
+    .ton-coin-image {
+        margin-top: 40px;
+        width: 140px;
+        height: 140px;
+    }
+}
+
+.hidden-ton-connect {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+    visibility: hidden;
+}
+
+.wallet-button-container,
+.connected-wallet-container {
+    margin-top: auto;
+    margin-bottom: 30px;
+    width: 100%;
+    max-width: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.wallet-info {
+    background-color: #2C1B52;
+    padding: 12px;
+    border-radius: 12px;
+    border: 2px solid black;
+    width: 100%;
+    text-align: center;
+}
+
+.wallet-address {
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    margin: 0 0 4px 0;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.wallet-address:hover {
+    color: #D1C4E9;
+}
+
+.wallet-connected-text {
+    color: #4CAF50;
+    font-size: 14px;
+    margin: 0;
+}
+
+.connect-wallet-button {
+    background-color: #2C1B52;
+    color: white;
+    padding: 12px;
+    border-radius: 12px;
+    border: 2px solid black;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.1s ease;
+}
+
+.connect-wallet-button:hover {
+    background-color: #3A2B6A;
+    transform: scale(1.02);
+}
+
+.connect-wallet-button:active {
+    transform: scale(0.98);
+}
+
+.connect-wallet-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.wallet-icon {
+    width: 24px;
+    height: 24px;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0) scale(1);
+    }
+    50% {
+        transform: translateY(-10px) scale(1.05);
+    }
+    100% {
+        transform: translateY(0) scale(1);
+    }
+}

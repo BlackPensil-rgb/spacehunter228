@@ -1,0 +1,422 @@
+.fly-page-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 80px;
+    padding-bottom: 80px;
+    height: 100vh;
+}
+
+.buttons-container {
+    display: flex;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    width: 100%;
+    margin-bottom: 32px;
+    justify-content: center;
+}
+
+.ship-button {
+    position: relative;
+    transform-origin: center;
+    transition: all 0.15s ease;
+}
+
+.ship-button:active {
+    transform: scale(0.95);
+    opacity: 0.8;
+    filter: brightness(0.8);
+}
+
+/* Общие стили для NFT контейнера - некоторые существуют, обновляем */
+.nft-container {
+    padding: 8px;
+    max-height: 70vh;
+    overflow-y: auto;
+    color: white;
+}
+
+.nft-loading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 200px;
+    color: white;
+}
+
+.nft-empty {
+    text-align: center;
+    padding: 32px;
+    color: white;
+    font-style: italic;
+}
+
+/* Сохраняем существующие стили + добавляем специфику */
+.nft-section {
+    margin-bottom: 24px;
+}
+
+.nft-section-title {
+    color: white;
+    font-size: 18px;
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.nft-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+/* Обновляем существующие стили для элементов NFT */
+.nft-item {
+    aspect-ratio: 1;
+    background-color: #1F0735;
+    border-radius: 8px;
+    border: 2px solid black;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 24px;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Добавляем новые стили для заблокированных/разблокированных NFT */
+.nft-item.locked {
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.nft-item.unlocked {
+    cursor: pointer;
+    border-color: #a884e8;
+}
+
+.nft-item.unlocked:hover {
+    transform: scale(1.05);
+    transition: transform 0.2s;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+}
+
+.nft-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.nft-item .question-mark {
+    font-size: 28px;
+    font-weight: bold;
+    color: white;
+}
+
+/* NFT Detail Modal - сохраняем стилистику */
+.nft-detail-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px;
+    color: white;
+    text-align: center;
+}
+
+.nft-detail-image {
+    width: 200px;
+    height: 200px;
+    object-fit: contain;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    border: 2px solid black;
+}
+
+.nft-detail-name {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: white;
+}
+
+.nft-detail-description {
+    margin-bottom: 16px;
+    color: white;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.nft-detail-acquired {
+    font-style: italic;
+    font-size: 12px;
+    color: #a89eb6;
+}
+
+/* Unlocked NFT Modal */
+.unlocked-nft-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px;
+    color: white;
+    text-align: center;
+}
+
+.unlocked-nft-image {
+    width: 200px;
+    height: 200px;
+    object-fit: contain;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    border: 2px solid gold;
+    background-color: #1F0735;
+}
+
+.unlocked-nft-name {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: gold;
+}
+
+.unlocked-nft-description {
+    margin-bottom: 16px;
+    color: white;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.unlocked-nft-more {
+    color: gold;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 16px;
+}
+
+.unlocked-nft-button {
+    background-color: #1F0735;
+    color: white;
+    border: 2px solid black;
+    border-radius: 8px;
+    padding: 12px 24px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    margin-top: 8px;
+}
+
+.unlocked-nft-button:hover {
+    background-color: #2d1149;
+}
+
+/* Стили для кнопки "Бонусы" */
+
+.bonus-day-button {
+    background-color: #1F0735;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    border: 2px solid black;
+    cursor: pointer;
+    color: white;
+    transition: all 0.3s ease;
+}
+
+.bonus-day-button.active {
+    border-color: #FFD700;
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+    background-color: #2d1149;
+}
+
+.bonus-day-button.claimed {
+    opacity: 0.5;
+    background-color: #1a1a1a;
+    cursor: not-allowed;
+    border-color: #333333;
+}
+
+.bonus-day-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+    background-color: #1a1a1a;
+}
+
+.bonus-day-button:hover:not(:disabled):not(.claimed) {
+    background-color: #2d1149;
+    transform: translateY(-2px);
+}
+
+.bonus-day-button:active:not(:disabled):not(.claimed) {
+    transform: translateY(0);
+}
+
+.bonus-day-button:last-child {
+    grid-column-start: 2;
+}
+
+.bonus-icon {
+    width: 32px;
+    height: 32px;
+    margin: 8px 0;
+}
+
+.day-label {
+    font-size: 12px;
+    text-align: center;
+}
+
+.bonus-amount {
+    font-size: 12px;
+}
+
+.big-question-mark {
+    font-size: 32px;
+    font-weight: bold;
+    margin: 8px 0;
+}
+
+/* Стили для модального окна уровня */
+.level-modal-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px;
+    gap: 24px;
+}
+
+.current-level-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.level-box {
+    background-color: #1F0735;
+    color: white;
+    font-size: 32px;
+    font-weight: bold;
+    width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    border: 2px solid black;
+}
+
+.level-label {
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.level-progress-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.level-progress-info {
+    display: flex;
+    justify-content: space-between;
+    color: white;
+    font-size: 12px;
+    width: 100%;
+}
+
+.level-progress-bar-container {
+    width: 100%;
+    height: 30px;
+    background-color: #1F0735;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #000;
+    position: relative;
+}
+
+.level-progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #8A2BE2 0%, #9370DB 100%);
+    transition: width 0.3s ease;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.level-progress-text {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    z-index: 5;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+}
+.next-ship-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+}
+
+.next-ship-title {
+    color: white;
+    font-size: 16px;
+    text-align: center;
+}
+
+.next-ship-image-container {
+    background-color: #1F0735;
+    border-radius: 8px;
+    padding: 16px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    border: 2px solid black;
+}
+
+.next-ship-image {
+    width: 80%;
+    height: auto;
+    object-fit: contain;
+}
+
+.energy-display {
+    position: fixed;
+    bottom: 100px; 
+    right: 16px;
+    background-color: #2C1B52;
+    color: white;
+    padding: 12px 16px;
+    border-radius: 12px;
+    border: 2px solid black;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    min-width: 150px;
+    width: 150px;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+.energy-value {
+    color: #ffffff;
+    white-space: nowrap;
+    text-align: center;
+    width: 100%;
+}
